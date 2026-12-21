@@ -16,6 +16,10 @@ env:
   AWS_REGION: us-east-2
 jobs:
   changes:
+    # paths-filter reads the changed files of a PR from the API.
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     outputs:
       ci: "${{ steps.filter.outputs.ci }}"
